@@ -1,0 +1,208 @@
+/* --- VARIABLES --- */
+:root {
+    /* Colors */
+    --color-primary: oklch(0.71009 0.11866 21.10534);
+    --color-secondary: oklch(0.80124 0.14203 78.79543);
+    --color-tertiary: oklch(0.785 0.043 196.318);
+    --color-black: oklch(0 0 0);
+    --color-white: oklch(1 0 0);
+    --color-gray: oklch(0.61 0 0);
+
+    /* Border Radius */
+    --border-radius-xs: 0.25em;
+    --border-radius-s: 0.5em;
+    --border-radius-m: 1em;
+    --border-radius-l: 2em;
+
+    /* Spacing */
+    --padding-container: 2em;
+    --padding-xs: 0.25em;
+    --padding-s: 0.5em;
+    --padding-m: 1em;
+    --padding-l: 1.5em;
+
+    /* Gaps */
+    --gap-s: 0.5em;
+    --gap-m: 1em;
+    --gap-l: 1.5em;
+    --gap-xl: 2em;
+
+    --top-bar-height: 6em;
+}
+
+/* --- FONTS --- */
+@font-face {
+    font-family: MuseoModerno;
+    font-style: normal;
+    font-weight: 200 700;
+    font-display: swap;
+    src: url("./assets/fonts/MuseoModerno-VariableFont_wght.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: Nunito;
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+    src: url("./assets/fonts/Nunito-VariableFont_wght.ttf") format("truetype");
+}
+
+/* --- RESET & BASE --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+}
+
+html {
+    color-scheme: dark light;
+}
+
+body {
+    font-family: Nunito, sans-serif;
+}
+
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+}
+
+ul {
+    list-style-position: inside;
+}
+
+/* --- TYPOGRAPHY --- */
+i {
+    font-style: italic;
+    color: var(--color-secondary);
+}
+
+pre {
+    font-family: monospace;
+    white-space: pre-wrap;
+    display: inline;
+    font-size: 0.9em;
+
+    &.code {
+        background-color: var(--color-white);
+        padding: var(--padding-xs) var(--padding-s);
+        border-radius: var(--border-radius-s);
+        border: 1px solid var(--color-gray);
+        color: var(--color-gray);
+    }
+}
+
+header {
+    font-family: MuseoModerno, sans-serif;
+}
+
+.header {
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 1em;
+
+    & span {
+        font-weight: 300;
+    }
+
+    & + .header {
+        margin-top: 1em;
+    }
+
+    &.small {
+        font-size: 1.5rem;
+    }
+}
+
+.section-header {
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.1;
+
+    & span {
+        font-weight: 300;
+    }
+}
+
+.small {
+    font-size: 0.5em;
+}
+
+/* --- LAYOUT --- */
+.container {
+    background-color: oklch(from var(--color-secondary) l c h / 0.1);
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.side {
+    background-color: var(--color-white);
+    border-radius: 0 var(--border-radius-l) 0 var(--border-radius-l);
+    padding: var(--padding-container);
+
+    @media (max-width: 1024px) {
+        display: none;
+    }
+}
+
+.content {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    overflow: scroll;
+    position: relative;
+    margin-top: var(--top-bar-height);
+
+    & > section {
+        padding: var(--padding-container);
+    }
+}
+
+.top-bar {
+    position: absolute;
+    right: 12.5%;
+    margin: 0 auto;
+    width: 50%;
+    height: var(--top-bar-height);
+    border-radius: 0 0 var(--border-radius-l) var(--border-radius-l);
+}
+
+.search-bar-container {
+    background-color: var(--color-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: var(--padding-m);
+    border-radius: 0 0 var(--border-radius-l) var(--border-radius-l);
+}
+
+.search {
+    border-radius: var(--border-radius-l);
+    padding: var(--padding-s) var(--padding-m);
+    border: none;
+    font-weight: 500;
+    font-family: MuseoModerno, sans-serif;
+    width: 100%;
+    text-align: center;
+    color: var(--color-secondary);
+
+    &::placeholder {
+        color: oklch(from var(--color-secondary) l c h / 0.6);
+        font-weight: 400;
+    }
+
+    &:focus {
+        outline: none;
+    }
+}
