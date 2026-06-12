@@ -2,6 +2,9 @@
 
 CAWPILE Ratings is a simple, lightweight web application designed to help me track and rate my books using the **CAWPILE** rating system. I simply wanted to create a website without too many dependencies/packages – almost like in the olden days...
 
+> [!NOTE]
+> For now this has TERRIBLE responsiveness and accessibility since it has been made with just me as a user on a large screen in mind. But I'll sort that out eventually.
+
 ## What is CAWPILE?
 
 CAWPILE is an acronym used to rate books based on seven key categories, each scored out of 10. This application supports both **fiction** and **non-fiction** genres, adapting the criteria for each:
